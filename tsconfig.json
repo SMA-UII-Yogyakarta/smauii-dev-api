@@ -7,8 +7,8 @@
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "types": ["@cloudflare/workers-types"],
-    "baseUrl": ".",
     "paths": {
+      "@/*": ["./src/*"],
       "@smauii/db": ["../../packages/db/src"],
       "@smauii/db/schema": ["../../packages/db/src/schema.ts"],
       "@smauii/validation": ["../../packages/validation/src"],

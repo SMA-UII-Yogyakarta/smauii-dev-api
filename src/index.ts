@@ -1,8 +1,8 @@
 import { Hono } from 'hono';
-import { createCors } from './middleware/cors';
-import authRoutes from './routes/auth';
-import healthRoutes from './routes/health';
-import type { CloudflareBindings } from './types';
+import { createCors } from '@/middleware/cors';
+import authRoutes from '@/routes/auth';
+import healthRoutes from '@/routes/health';
+import type { CloudflareBindings } from '@/types';
 
 const app = new Hono<{ Bindings: CloudflareBindings }>();
 

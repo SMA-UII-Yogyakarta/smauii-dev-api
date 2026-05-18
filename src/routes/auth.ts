@@ -2,14 +2,14 @@ import { Hono } from 'hono';
 import { zValidator } from '@hono/zod-validator';
 import { z } from 'zod';
 import { eq, or } from 'drizzle-orm';
-import { createDb } from '../db';
+import { createDb } from '@/db';
 import { users, memberTracks } from '@smauii/db/schema';
-import { generateToken } from '../lib/jwt';
-import { hashPassword, verifyPassword } from '../lib/password';
-import { ok, err } from '../lib/response';
-import { requireAuth } from '../middleware/auth';
+import { generateToken } from '@/lib/jwt';
+import { hashPassword, verifyPassword } from '@/lib/password';
+import { ok, err } from '@/lib/response';
+import { requireAuth } from '@/middleware/auth';
 import { apiRegisterSchema, loginSchema } from '@smauii/validation';
-import type { CloudflareBindings } from '../types';
+import type { CloudflareBindings } from '@/types';
 
 const auth = new Hono<{ Bindings: CloudflareBindings }>();
 

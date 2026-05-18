@@ -1,6 +1,6 @@
 import type { MiddlewareHandler } from 'hono';
-import { verifyToken, extractBearerToken } from '../lib/jwt';
-import type { CloudflareBindings, JWTPayload } from '../types';
+import { verifyToken, extractBearerToken } from '@/lib/jwt';
+import type { CloudflareBindings, JWTPayload } from '@/types';
 
 // Extend Hono context variables
 declare module 'hono' {

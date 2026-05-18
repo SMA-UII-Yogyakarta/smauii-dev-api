@@ -1,5 +1,5 @@
 import { SignJWT, jwtVerify } from 'jose';
-import type { JWTPayload } from '../types';
+import type { JWTPayload } from '@/types';
 
 const ALG = 'HS256';
 const EXPIRY = '7d';

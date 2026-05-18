@@ -1,6 +1,6 @@
 import { cors } from 'hono/cors';
 import type { MiddlewareHandler } from 'hono';
-import type { CloudflareBindings } from '../types';
+import type { CloudflareBindings } from '@/types';
 
 /**
  * CORS middleware — baca allowed origins dari env var.

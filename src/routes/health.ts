@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import type { CloudflareBindings } from '../types';
+import type { CloudflareBindings } from '@/types';
 import pkg from '../../package.json';
 
 const health = new Hono<{ Bindings: CloudflareBindings }>();
