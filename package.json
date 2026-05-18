@@ -1,6 +1,13 @@
 {
-  "name": "smauii-dev-api",
+  "name": "@smauii/api",
   "type": "module",
+  "version": "0.1.0",
+  "description": "REST API for SMAUII Developer Foundation",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy --minify",
@@ -23,7 +30,5 @@
     "@types/bcryptjs": "^3.0.0",
     "drizzle-kit": "^0.31.10",
     "wrangler": "^4.83.0"
-  },
-  "version": "0.1.0",
-  "description": "REST API for SMAUII Developer Foundation"
+  }
 }
