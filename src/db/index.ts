@@ -1,6 +1,6 @@
 import { drizzle } from 'drizzle-orm/libsql';
 import { createClient } from '@libsql/client';
-import * as schema from './schema';
+import * as schema from '@smauii/db/schema';
 import type { CloudflareBindings } from '../types';
 
 // Buat DB client dari Cloudflare Workers env bindings

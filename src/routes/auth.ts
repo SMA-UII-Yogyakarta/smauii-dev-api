@@ -3,31 +3,20 @@ import { zValidator } from '@hono/zod-validator';
 import { z } from 'zod';
 import { eq, or } from 'drizzle-orm';
 import { createDb } from '../db';
-import { users, memberTracks } from '../db/schema';
+import { users, memberTracks } from '@smauii/db/schema';
 import { generateToken } from '../lib/jwt';
 import { hashPassword, verifyPassword } from '../lib/password';
 import { ok, err } from '../lib/response';
 import { requireAuth } from '../middleware/auth';
+import { apiRegisterSchema, loginSchema } from '@smauii/validation';
 import type { CloudflareBindings } from '../types';
 
 const auth = new Hono<{ Bindings: CloudflareBindings }>();
 
-// ── Rate limiting sederhana via CF KV (opsional) ──────────────────────────────
-// Untuk production: tambahkan KV binding "RATE_LIMIT" di wrangler.jsonc
-// async function checkRateLimit(c, key, max = 10, windowSec = 60) { ... }
-
 // POST /api/auth/register
 auth.post(
   '/register',
-  zValidator('json', z.object({
-    nisn: z.string().min(1),
-    nis: z.string().min(1),
-    name: z.string().min(2),
-    email: z.string().email(),
-    password: z.string().min(8, 'Password minimal 8 karakter'),
-    class: z.string().min(1, 'Kelas harus diisi'),
-    tracks: z.array(z.string()).min(1, 'Pilih minimal 1 track'),
-  })),
+  zValidator('json', apiRegisterSchema),
   async (c) => {
     const body = c.req.valid('json');
     const db = createDb(c.env);
@@ -63,7 +52,7 @@ auth.post(
     }).returning({ id: users.id, name: users.name, status: users.status });
 
     await db.insert(memberTracks).values(
-      body.tracks.map(track => ({ id: nanoid(), userId: user.id, track, joinedAt: now }))
+      body.tracks.map((track: string) => ({ id: nanoid(), userId: user.id, track, joinedAt: now }))
     );
 
     return ok(c, {
@@ -76,10 +65,7 @@ auth.post(
 // POST /api/auth/login
 auth.post(
   '/login',
-  zValidator('json', z.object({
-    identifier: z.string().min(1, 'NISN, NIS, atau email harus diisi'),
-    password: z.string().min(1, 'Password harus diisi'),
-  })),
+  zValidator('json', loginSchema),
   async (c) => {
     const { identifier, password } = c.req.valid('json');
     const db = createDb(c.env);
