@@ -10,7 +10,7 @@ export function createCors(): MiddlewareHandler<{ Bindings: CloudflareBindings }
   return async (c, next) => {
     const allowedOrigins = (c.env.ALLOWED_ORIGINS || 'http://localhost:4321')
       .split(',')
-      .map(o => o.trim())
+      .map((o: string) => o.trim())
       .filter(Boolean);
 
     const corsMiddleware = cors({
