@@ -23,14 +23,12 @@ auth.post(
 
     const existing = await db.query.users.findFirst({
       where: or(
-        eq(users.nisn, body.nisn),
         eq(users.nis, body.nis),
         eq(users.email, body.email),
       ),
     });
     if (existing) {
-      const field = existing.nisn === body.nisn ? 'NISN'
-        : existing.nis === body.nis ? 'NIS' : 'Email';
+      const field = existing.nis === body.nis ? 'NIS' : 'Email';
       return err(c, `${field} sudah terdaftar`, 409, { code: 'DUPLICATE_USER' });
     }
 
@@ -40,8 +38,8 @@ auth.post(
 
     const [user] = await db.insert(users).values({
       id: nanoid(),
-      nisn: body.nisn,
       nis: body.nis,
+      nisn: null,
       name: body.name,
       email: body.email,
       passwordHash,
@@ -72,14 +70,13 @@ auth.post(
 
     const user = await db.query.users.findFirst({
       where: or(
-        eq(users.nisn, identifier),
         eq(users.nis, identifier),
         eq(users.email, identifier),
       ),
     });
 
     if (!user) {
-      return err(c, 'NISN, NIS, atau email tidak ditemukan', 401, { code: 'USER_NOT_FOUND' });
+      return err(c, 'NIS atau email tidak ditemukan', 401, { code: 'USER_NOT_FOUND' });
     }
 
     if (!user.passwordHash) {
@@ -103,6 +100,7 @@ auth.post(
         sub: user.id,
         name: user.name,
         email: user.email,
+        nis: user.nis,
         nisn: user.nisn,
         role: user.role as 'member' | 'maintainer',
         status: user.status as 'active',
