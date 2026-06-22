@@ -4,7 +4,22 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-04-15",
   "compatibility_flags": ["nodejs_compat"],
+
+  // Env vars publik (non-secret) — commit aman
   "vars": {
-    "ALLOWED_ORIGINS": "http://localhost:4321,http://localhost:4322"
+    // Origins yang diizinkan CORS — pisahkan dengan koma, tanpa spasi
+    // Set ke domain produksi saat deploy:
+    //   wrangler secret put ALLOWED_ORIGINS
+    // atau edit di sini kalau nilai tidak sensitif.
+    "ALLOWED_ORIGINS": "https://lab.smauiiyk.sch.id,http://localhost:4321,http://localhost:4322"
   }
+
+  // ──────────────────────────────────────────────────────────────
+  // SECRETS — JANGAN taruh di sini, set via CLI:
+  //   wrangler secret put TURSO_URL
+  //   wrangler secret put TURSO_TOKEN
+  //   wrangler secret put JWT_SECRET
+  //   wrangler secret put SLIMS_API_URL   (opsional)
+  //   wrangler secret put SLIMS_API_KEY   (opsional)
+  // ──────────────────────────────────────────────────────────────
 }
